@@ -28,14 +28,31 @@ interface ChartCanvasProps {
   yKeys: string[];
 }
 
-const tooltipStyle = {
-  backgroundColor: "#0d0f1c",
-  border: "1px solid rgba(124,58,237,0.35)",
+const tooltipStyle: React.CSSProperties = {
+  backgroundColor: "#131629",
+  border: "1px solid rgba(168,85,247,0.5)",
   borderRadius: "8px",
-  color: "#e8eaf2",
+  color: "#ffffff",
   fontFamily: "'DM Mono', monospace",
   fontSize: "12px",
-  boxShadow: "0 4px 20px rgba(0,0,0,0.5)",
+  boxShadow: "0 8px 32px rgba(0,0,0,0.8)",
+  padding: "8px 12px",
+};
+
+const itemStyle: React.CSSProperties = {
+  color: "#ffffff",
+  fontFamily: "'DM Mono', monospace",
+  fontSize: "12px",
+  fontWeight: 600,
+  padding: "2px 0",
+};
+
+const labelStyle: React.CSSProperties = {
+  color: "#c084fc",
+  fontFamily: "'DM Mono', monospace",
+  fontSize: "12px",
+  fontWeight: 700,
+  marginBottom: "4px",
 };
 
 export const ChartCanvas: React.FC<ChartCanvasProps> = ({ data, chartType, xKey, yKeys }) => {
@@ -58,7 +75,7 @@ export const ChartCanvas: React.FC<ChartCanvasProps> = ({ data, chartType, xKey,
             axisLine={false}
             tickLine={false}
           />
-          <Tooltip contentStyle={tooltipStyle} cursor={{ fill: "rgba(124,58,237,0.06)" }} />
+          <Tooltip contentStyle={tooltipStyle} itemStyle={itemStyle} labelStyle={labelStyle} cursor={{ fill: "rgba(124,58,237,0.12)" }} />
           <Legend wrapperStyle={{ fontFamily: "'DM Mono', monospace", fontSize: 11, color: "#a8adc4" }} />
           {yKeys.map((key, i) => (
             <Bar
@@ -91,7 +108,7 @@ export const ChartCanvas: React.FC<ChartCanvasProps> = ({ data, chartType, xKey,
             axisLine={false}
             tickLine={false}
           />
-          <Tooltip contentStyle={tooltipStyle} cursor={{ fill: "rgba(124,58,237,0.06)" }} />
+          <Tooltip contentStyle={tooltipStyle} itemStyle={itemStyle} labelStyle={labelStyle} cursor={{ fill: "rgba(124,58,237,0.12)" }} />
           <Legend wrapperStyle={{ fontFamily: "'DM Mono', monospace", fontSize: 11, color: "#a8adc4" }} />
           {yKeys.map((key, i) => (
             <Bar
@@ -125,7 +142,7 @@ export const ChartCanvas: React.FC<ChartCanvasProps> = ({ data, chartType, xKey,
             axisLine={false}
             tickLine={false}
           />
-          <Tooltip contentStyle={tooltipStyle} />
+          <Tooltip contentStyle={tooltipStyle} itemStyle={itemStyle} labelStyle={labelStyle} />
           <Legend wrapperStyle={{ fontFamily: "'DM Mono', monospace", fontSize: 11, color: "#a8adc4" }} />
           {yKeys.map((key, i) => (
             <Line
@@ -171,7 +188,7 @@ export const ChartCanvas: React.FC<ChartCanvasProps> = ({ data, chartType, xKey,
             axisLine={false}
             tickLine={false}
           />
-          <Tooltip contentStyle={tooltipStyle} />
+          <Tooltip contentStyle={tooltipStyle} itemStyle={itemStyle} labelStyle={labelStyle} />
           <Legend wrapperStyle={{ fontFamily: "'DM Mono', monospace", fontSize: 11, color: "#a8adc4" }} />
           {yKeys.map((key, i) => (
             <Area
@@ -210,7 +227,7 @@ export const ChartCanvas: React.FC<ChartCanvasProps> = ({ data, chartType, xKey,
               <Cell key={i} fill={CHART_COLORS[i % CHART_COLORS.length]} stroke="rgba(13,15,28,0.8)" strokeWidth={2} />
             ))}
           </Pie>
-          <Tooltip contentStyle={tooltipStyle} />
+          <Tooltip contentStyle={tooltipStyle} itemStyle={itemStyle} labelStyle={labelStyle} />
           <Legend wrapperStyle={{ fontFamily: "'DM Mono', monospace", fontSize: 11, color: "#a8adc4" }} />
         </RePieChart>
       </ResponsiveContainer>
@@ -239,7 +256,7 @@ export const ChartCanvas: React.FC<ChartCanvasProps> = ({ data, chartType, xKey,
               <Cell key={i} fill={CHART_COLORS[i % CHART_COLORS.length]} stroke="rgba(13,15,28,0.8)" strokeWidth={2} />
             ))}
           </Pie>
-          <Tooltip contentStyle={tooltipStyle} />
+          <Tooltip contentStyle={tooltipStyle} itemStyle={itemStyle} labelStyle={labelStyle} />
           <Legend wrapperStyle={{ fontFamily: "'DM Mono', monospace", fontSize: 11, color: "#a8adc4" }} />
         </RePieChart>
       </ResponsiveContainer>
@@ -269,7 +286,7 @@ export const ChartCanvas: React.FC<ChartCanvasProps> = ({ data, chartType, xKey,
             axisLine={false}
             tickLine={false}
           />
-          <Tooltip contentStyle={tooltipStyle} cursor={{ strokeDasharray: "3 3", stroke: "rgba(124,58,237,0.3)" }} />
+          <Tooltip contentStyle={tooltipStyle} itemStyle={itemStyle} labelStyle={labelStyle} cursor={{ strokeDasharray: "3 3", stroke: "rgba(124,58,237,0.3)" }} />
           <Scatter name={`${xNum} vs ${yNum}`} data={data.rows} fill="#7c3aed" opacity={0.85} />
         </ReScatterChart>
       </ResponsiveContainer>
