@@ -35,29 +35,29 @@ export const KpiSummaryCards: React.FC<KpiSummaryCardsProps> = ({ data, activeMe
   ];
 
   return (
-    <div className="grid grid-cols-4 gap-3 shrink-0">
+    <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 md:gap-3 shrink-0">
       {cards.map((card, i) => (
         <div
           key={i}
-          className="rounded-lg p-3 flex flex-col justify-between border transition-all duration-150"
+          className="rounded-lg p-2.5 md:p-3 flex flex-col justify-between border transition-all duration-150"
           style={{
             background: "#0d0f1c",
             borderColor: "rgba(124,58,237,0.15)",
           }}
         >
           <div className="flex items-center justify-between mb-1">
-            <span className="text-[11px] font-medium uppercase tracking-wider" style={{ fontFamily: "'DM Mono', monospace", color: "#6b7094" }}>
+            <span className="text-[10px] md:text-[11px] font-medium uppercase tracking-wider truncate" style={{ fontFamily: "'DM Mono', monospace", color: "#6b7094" }}>
               {card.label}
             </span>
-            <div className="p-1 rounded-md" style={{ background: "rgba(124,58,237,0.08)" }}>
+            <div className="p-1 rounded-md shrink-0" style={{ background: "rgba(124,58,237,0.08)" }}>
               {card.icon}
             </div>
           </div>
-          <div className="flex items-baseline justify-between">
-            <span className="text-lg font-bold tracking-tight" style={{ fontFamily: "'DM Mono', monospace", color: "#e8eaf2" }}>
+          <div className="flex items-baseline justify-between gap-1 overflow-hidden">
+            <span className="text-base md:text-lg font-bold tracking-tight truncate" style={{ fontFamily: "'DM Mono', monospace", color: "#e8eaf2" }}>
               {card.value}
             </span>
-            <span className="text-[10px]" style={{ fontFamily: "'DM Mono', monospace", color: card.accent }}>
+            <span className="text-[9px] md:text-[10px] truncate" style={{ fontFamily: "'DM Mono', monospace", color: card.accent }}>
               {activeMetric}
             </span>
           </div>

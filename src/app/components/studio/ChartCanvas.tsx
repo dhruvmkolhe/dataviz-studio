@@ -61,11 +61,12 @@ export const ChartCanvas: React.FC<ChartCanvasProps> = ({ data, chartType, xKey,
   // 1. BAR CHART
   if (chartType === "bar") {
     return (
-      <ResponsiveContainer width="100%" height="100%">
+      <ResponsiveContainer width="100%" height="100%" minHeight={280}>
         <BarChart data={data.rows} margin={{ top: 12, right: 24, left: 12, bottom: 12 }}>
           <CartesianGrid strokeDasharray="3 3" stroke="rgba(124,58,237,0.12)" />
           <XAxis
             dataKey={xKey}
+            interval="preserveStartEnd"
             tick={{ fill: "#8b92b6", fontSize: 11, fontFamily: "'DM Mono', monospace" }}
             axisLine={{ stroke: "rgba(124,58,237,0.25)" }}
             tickLine={false}
@@ -94,11 +95,12 @@ export const ChartCanvas: React.FC<ChartCanvasProps> = ({ data, chartType, xKey,
   // 2. STACKED BAR CHART
   if (chartType === "stackedBar") {
     return (
-      <ResponsiveContainer width="100%" height="100%">
+      <ResponsiveContainer width="100%" height="100%" minHeight={280}>
         <BarChart data={data.rows} margin={{ top: 12, right: 24, left: 12, bottom: 12 }}>
           <CartesianGrid strokeDasharray="3 3" stroke="rgba(124,58,237,0.12)" />
           <XAxis
             dataKey={xKey}
+            interval="preserveStartEnd"
             tick={{ fill: "#8b92b6", fontSize: 11, fontFamily: "'DM Mono', monospace" }}
             axisLine={{ stroke: "rgba(124,58,237,0.25)" }}
             tickLine={false}
@@ -128,11 +130,12 @@ export const ChartCanvas: React.FC<ChartCanvasProps> = ({ data, chartType, xKey,
   // 3. LINE CHART
   if (chartType === "line") {
     return (
-      <ResponsiveContainer width="100%" height="100%">
+      <ResponsiveContainer width="100%" height="100%" minHeight={280}>
         <ReLineChart data={data.rows} margin={{ top: 12, right: 24, left: 12, bottom: 12 }}>
           <CartesianGrid strokeDasharray="3 3" stroke="rgba(124,58,237,0.12)" />
           <XAxis
             dataKey={xKey}
+            interval="preserveStartEnd"
             tick={{ fill: "#8b92b6", fontSize: 11, fontFamily: "'DM Mono', monospace" }}
             axisLine={{ stroke: "rgba(124,58,237,0.25)" }}
             tickLine={false}
@@ -163,7 +166,7 @@ export const ChartCanvas: React.FC<ChartCanvasProps> = ({ data, chartType, xKey,
   // 4. AREA CHART
   if (chartType === "area") {
     return (
-      <ResponsiveContainer width="100%" height="100%">
+      <ResponsiveContainer width="100%" height="100%" minHeight={280}>
         <ReAreaChart data={data.rows} margin={{ top: 12, right: 24, left: 12, bottom: 12 }}>
           <defs>
             {yKeys.map((key, i) => {
@@ -179,6 +182,7 @@ export const ChartCanvas: React.FC<ChartCanvasProps> = ({ data, chartType, xKey,
           <CartesianGrid strokeDasharray="3 3" stroke="rgba(124,58,237,0.12)" />
           <XAxis
             dataKey={xKey}
+            interval="preserveStartEnd"
             tick={{ fill: "#8b92b6", fontSize: 11, fontFamily: "'DM Mono', monospace" }}
             axisLine={{ stroke: "rgba(124,58,237,0.25)" }}
             tickLine={false}
@@ -210,7 +214,7 @@ export const ChartCanvas: React.FC<ChartCanvasProps> = ({ data, chartType, xKey,
   if (chartType === "pie") {
     const pieKey = yKeys[0] ?? data.headers[1];
     return (
-      <ResponsiveContainer width="100%" height="100%">
+      <ResponsiveContainer width="100%" height="100%" minHeight={280}>
         <RePieChart>
           <Pie
             data={data.rows}
@@ -238,7 +242,7 @@ export const ChartCanvas: React.FC<ChartCanvasProps> = ({ data, chartType, xKey,
   if (chartType === "donut") {
     const donutKey = yKeys[0] ?? data.headers[1];
     return (
-      <ResponsiveContainer width="100%" height="100%">
+      <ResponsiveContainer width="100%" height="100%" minHeight={280}>
         <RePieChart>
           <Pie
             data={data.rows}
@@ -269,7 +273,7 @@ export const ChartCanvas: React.FC<ChartCanvasProps> = ({ data, chartType, xKey,
     const xNum = nums[0] ?? data.headers[0];
     const yNum = yKeys[0] ?? nums[1] ?? data.headers[1];
     return (
-      <ResponsiveContainer width="100%" height="100%">
+      <ResponsiveContainer width="100%" height="100%" minHeight={280}>
         <ReScatterChart margin={{ top: 12, right: 24, left: 12, bottom: 12 }}>
           <CartesianGrid strokeDasharray="3 3" stroke="rgba(124,58,237,0.12)" />
           <XAxis

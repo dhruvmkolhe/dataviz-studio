@@ -14,17 +14,17 @@ export const DataPreviewTable: React.FC<DataPreviewTableProps> = ({ data }) => {
       style={{
         background: "#0d0f1c",
         border: "1px solid rgba(124,58,237,0.18)",
-        maxHeight: "160px",
+        maxHeight: "180px",
       }}
     >
-      <div className="overflow-auto h-full" style={{ scrollbarWidth: "none" }}>
-        <table className="w-full text-xs" style={{ fontFamily: "'DM Mono', monospace", borderCollapse: "collapse" }}>
+      <div className="overflow-x-auto overflow-y-auto h-full" style={{ scrollbarWidth: "thin" }}>
+        <table className="w-full text-xs min-w-[550px]" style={{ fontFamily: "'DM Mono', monospace", borderCollapse: "collapse" }}>
           <thead>
             <tr style={{ borderBottom: "1px solid rgba(124,58,237,0.2)" }}>
               {data.headers.map((h) => (
                 <th
                   key={h}
-                  className="px-4 py-2.5 text-left font-semibold whitespace-nowrap"
+                  className="px-3 md:px-4 py-2 md:py-2.5 text-left font-semibold whitespace-nowrap text-[11px] md:text-xs"
                   style={{
                     color: "#a855f7",
                     background: "#07080f",
@@ -50,7 +50,7 @@ export const DataPreviewTable: React.FC<DataPreviewTableProps> = ({ data }) => {
                 {data.headers.map((h) => (
                   <td
                     key={h}
-                    className="px-4 py-2 whitespace-nowrap"
+                    className="px-3 md:px-4 py-1.5 md:py-2 whitespace-nowrap text-[11px] md:text-xs"
                     style={{ color: typeof row[h] === "number" ? "#e8eaf2" : "#8b92b6" }}
                   >
                     {typeof row[h] === "number" ? (row[h] as number).toLocaleString() : String(row[h])}
